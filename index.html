@@ -17,6 +17,17 @@
     <script>
         window.location= "https://snowrider3d.ubg235.com/";
     </script>
+    <script>
+  (function() {
+    // Adjust speedMultiplier (1.0 = normal, 1.35 ≈ 1 point per 0.5s at start)
+    const speedMultiplier = 1.35; 
+    const origNow = performance.now.bind(performance);
+    const startTime = origNow();
+    performance.now = function() {
+      return startTime + (origNow() - startTime) * speedMultiplier;
+    };
+  })();
+</script>
 </head>
 
 <body style="overflow:hidden; margin:0; padding:0;">
